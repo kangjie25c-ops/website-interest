@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swimming</title>
+
+<style>
+/* ===== 全局背景（游泳池风格） ===== */
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+        linear-gradient(135deg, #01579b, #03a9f4);
+    color: white;
+}
+
+/* ===== 页面标题 ===== */
+.hero {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 3.2em;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.hero p {
+    font-size: 1.3em;
+    opacity: 0.9;
+}
+
+/* ===== 内容区块 ===== */
+.section {
+    max-width: 1000px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+}
+
+/* 两栏布局 */
+.two-column {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.two-column .card {
+    flex: 1;
+    min-width: 260px;
+}
+
+/* ===== 装备区块 ===== */
+.equipment {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 20px;
+    overflow: visible; /* 放大时不裁切 */
+}
+
+.equipment div {
+    flex: 1 1 200px;
+    display: flex;
+    flex-direction: column; /* 图片上文字下 */
+    align-items: center;
+    margin: 10px;
+    font-size: 1.1em;
+    overflow: visible;
+    position: relative;
+}
+
+/* 图片样式 */
+.equipment img {
+    width: 100%;          /* 自适应父容器 */
+    max-width: 150px;     /* 初始显示大小 */
+    height: auto;
+    object-fit: contain;  /* 保持比例完整显示 */
+    margin-bottom: 10px;
+    border-radius: 10px;
+    transition: transform 0.3s;
+    z-index: 1;
+}
+
+/* 鼠标悬停放大 */
+.equipment div:hover img {
+    transform: scale(2);  /* 放大比例 */
+    z-index: 10;           /* 保证在最上层显示 */
+}
+
+/* 视频占位 */
+.video {
+    height: 220px;
+    border-radius: 15px;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2em;
+}
+
+.video a {
+    color: white;
+    text-decoration: none;
+}
+
+/* 返回按钮 */
+.back {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.back a {
+    padding: 12px 25px;
+    background: linear-gradient(135deg, #ff9800, #ff5722);
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+/* ===== 响应式设计 ===== */
+
+/* Tablet 平板：屏幕宽度 768px - 1024px */
+/* ===== Tablet 平板 768px - 1024px ===== */
+@media (max-width: 1024px) and (min-width: 768px) {
+    .section, .two-column, .card, .equipment, .equipment div {
+        overflow: visible; /* 保证阴影和放大元素显示完整 */
+    }
+
+    .section {
+        padding: 50px 20px; /* 增加左右空间 */
+    }
+
+    .equipment div {
+        flex: 1 1 120px;
+        max-width: 140px;
+    }
+
+    .equipment img {
+        max-width: 120px;
+    }
+}
+
+/* ===== Mobile 手机 <768px ===== */
+@media (max-width: 767px) {
+    .section, .two-column, .card, .equipment, .equipment div {
+        overflow: visible; /* 保证阴影和放大元素显示完整 */
+    }
+
+    .section {
+        padding: 40px 15px; /* 增加左右空间 */
+    }
+
+    .two-column {
+        flex-direction: column;
+    }
+
+    .equipment {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .equipment div {
+        flex: 1 1 80%;
+        max-width: 200px;
+    }
+
+    .equipment img {
+        max-width: 150px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+    <h1>🏊 Swimming</h1>
+    <p>Speed · Endurance · Technique</p>
+</div>
+
+<div class="section">
+
+    <!-- 介绍 + 规则 -->
+    <div class="two-column">
+        <div class="card">
+            <h2>What is Swimming?</h2>
+            <p>
+                Swimming is a popular water sport that improves endurance,
+                strength and cardiovascular fitness. It can be enjoyed
+                both competitively and recreationally.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Basic Rules</h2>
+            <ul>
+                <li>Swimmers must stay in their lanes</li>
+                <li>Different strokes have different techniques</li>
+                <li>Fastest swimmer to finish wins</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 装备 -->
+    <div class="card">
+        <h2>My Equipment</h2>
+        <div class="equipment">
+            <div>
+                <img src="swim  Goggles.jpg" alt="Goggles">
+                Goggles
+            </div>
+            <div>
+                <img src="Men's Swim Trunks.jpg" alt="Men's Swim Trunks">
+                Men's Swim Trunks
+            </div>
+            <div>
+                <img src="Swim Cap.jpg" alt="Swim Cap">
+                Swim Cap
+            </div>
+        </div>
+    </div>
+
+    <!-- 视频 -->
+    <div class="card">
+        <h2>Swimming Highlights</h2>
+        <div class="video">
+            <a href="https://www.youtube.com/watch?v=wrHL1igBhOg">▶ Video / GIF</a>
+        </div>
+    </div>
+
+</div>
+
+<div class="back">
+    <a href="menu.HTML">⬅ Back to Sports World</a>
+</div>
+
+</body>
+</html>

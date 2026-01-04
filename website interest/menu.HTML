@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sports World - Flip Cards</title>
+<style>
+/* 全局样式 */
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #6dd5fa, #ffffff);
+    color: #333;
+    text-align: center;
+}
+
+/* 头部欢迎词 */
+header {
+    padding: 50px 20px;
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 1.2em;
+    color: #555;
+}
+
+/* 卡片容器 */
+.cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* 翻转卡片 */
+.flip-card {
+    background-color: transparent;
+    width: 180px;
+    height: 220px;
+    perspective: 1000px;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+/* 卡片正反面 */
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* 正面样式 */
+.flip-card-front {
+    background: #ffffff;
+    color: #333;
+    font-size: 1.5em;
+    gap: 10px;
+}
+
+/* 背面样式 */
+.flip-card-back {
+    background: #0077cc;
+    color: white;
+    transform: rotateY(180deg);
+    font-size: 1em;
+    gap: 10px;
+}
+
+.flip-card-back a {
+    display: inline-block;
+    margin-top: 10px;
+    text-decoration: none;
+    color: #fff;
+    background: #ff6600;
+    padding: 8px 15px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.flip-card-back a:hover {
+    background: #ff8533;
+}
+
+/* ===== 响应式设计 ===== */
+
+/* Tablet 平板：屏幕宽度 768px - 1024px */
+@media (max-width: 1024px) and (min-width: 768px) {
+    .cards-container {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .flip-card {
+        width: calc(33.33% - 20px); /* 一行3个卡片，减去间隙 */
+        height: 200px;
+        margin-bottom: 20px;
+    }
+
+    /* 第二行 2 个卡片居中 */
+    .flip-card:nth-child(n+4) {
+        width: calc(50% - 20px); /* 一行2个卡片 */
+    }
+
+    .flip-card-front {
+        font-size: 1.2em;
+    }
+
+    .flip-card-back {
+        font-size: 0.9em;
+    }
+}
+/* Mobile 手机：屏幕宽度 < 768px */
+@media (max-width: 767px) {
+    .cards-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .flip-card {
+        width: 80%;
+        max-width: 250px;
+        height: 200px;
+        margin-bottom: 20px;
+    }
+
+    .flip-card-front {
+        font-size: 1.2em;
+    }
+
+    .flip-card-back {
+        font-size: 0.9em;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Welcome to my sports world!</h1>
+    <p>I love five exciting sports. Click the card to see details.</p>
+</header>
+
+<main class="cards-container">
+    <div class="flip-card">
+        <div class="flip-card-inner">
+            <div class="flip-card-front">
+                <span>🏸</span>
+                <p>Badminton</p>
+            </div>
+            <div class="flip-card-back">
+                <p>Fast and flexible indoor sports.</p>
+                <a href="badminton.html">Enter page</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="flip-card">
+        <div class="flip-card-inner">
+            <div class="flip-card-front">
+                <span>🏹</span>
+                <p>Javelin</p>
+            </div>
+            <div class="flip-card-back">
+                <p>The challenge of strength and precision</p>
+                <a href="javelin.html">Enter page</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="flip-card">
+        <div class="flip-card-inner">
+            <div class="flip-card-front">
+                <span>🏊</span>
+                <p>Swim</p>
+            </div>
+            <div class="flip-card-back">
+                <p>Swimming is a full-body exercise that helps improve physical strength and cardiovascular function.</p>
+                <a href="swimming.html">Enter page</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="flip-card">
+        <div class="flip-card-inner">
+            <div class="flip-card-front">
+                <span>🏎️</span>
+                <p>F1 Racing</p>
+            </div>
+            <div class="flip-card-back">
+                <p>The limits of speed and technology</p>
+                <a href="f1.html">Enter page</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="flip-card">
+        <div class="flip-card-inner">
+            <div class="flip-card-front">
+                <span>🎾</span>
+                <p>Tennis</p>
+            </div>
+            <div class="flip-card-back">
+                <p>Tennis is a sport that requires both skill and endurance.</p>
+                <a href="tennis.html">Enter page</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

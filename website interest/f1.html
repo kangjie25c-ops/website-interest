@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formula 1</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+        linear-gradient(135deg, #111111, #b71c1c);
+    color: white;
+}
+
+.hero {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 3.2em;
+    margin-bottom: 10px;
+    letter-spacing: 3px;
+}
+
+.hero p {
+    font-size: 1.3em;
+    opacity: 0.9;
+}
+
+.section {
+    max-width: 1000px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+}
+
+.two-column {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.two-column .card {
+    flex: 1;
+    min-width: 260px;
+}
+
+/* 装备区块 */
+.stats {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 20px;
+    overflow: visible; /* 确保放大图片不被裁切 */
+}
+
+.stats div {
+    flex: 1 1 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 10px;
+    font-size: 1.1em;
+    overflow: visible;
+    position: relative;
+}
+
+/* 图片样式 */
+.stats img {
+    width: 100%;         /* 自适应父容器宽度 */
+    max-width: 150px;    /* 最大初始显示大小 */
+    height: auto;
+    object-fit: contain;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    transition: transform 0.3s;
+    z-index: 1;
+}
+
+/* 鼠标悬停放大 */
+.stats div:hover img {
+    transform: scale(2); /* 放大比例 */
+    z-index: 10;
+}
+
+/* 视频占位 */
+.video {
+    height: 220px;
+    border-radius: 15px;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2em;
+}
+.video a {
+    color: white;
+    text-decoration: none;
+}
+
+/* 返回按钮 */
+.back {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.back a {
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #ff1744, #ff5252);
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+}
+/* ===== 响应式设计 ===== */
+
+/* Tablet 平板：屏幕宽度 768px - 1024px */
+/* ===== Tablet 平板 768px - 1024px ===== */
+@media (max-width: 1024px) and (min-width: 768px) {
+    .section, .two-column, .card, .equipment, .equipment div {
+        overflow: visible; /* 保证阴影和放大元素显示完整 */
+    }
+
+    .section {
+        padding: 50px 20px; /* 增加左右空间 */
+    }
+
+    .equipment div {
+        flex: 1 1 120px;
+        max-width: 140px;
+    }
+
+    .equipment img {
+        max-width: 120px;
+    }
+}
+
+/* ===== Mobile 手机 <768px ===== */
+@media (max-width: 767px) {
+    .section, .two-column, .card, .equipment, .equipment div {
+        overflow: visible; /* 保证阴影和放大元素显示完整 */
+    }
+
+    .section {
+        padding: 40px 15px; /* 增加左右空间 */
+    }
+
+    .two-column {
+        flex-direction: column;
+    }
+
+    .equipment {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .equipment div {
+        flex: 1 1 80%;
+        max-width: 200px;
+    }
+
+    .equipment img {
+        max-width: 150px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+    <h1>🏎️ Formula 1</h1>
+    <p>Speed · Technology · Precision</p>
+</div>
+
+<div class="section">
+
+    <!-- 介绍 + 规则 -->
+    <div class="two-column">
+        <div class="card">
+            <h2>What is Formula 1?</h2>
+            <p>
+                Formula 1 is the highest class of international single-seater racing.
+                It represents the ultimate combination of speed, engineering and skill.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2>Key Features</h2>
+            <ul>
+                <li>World-class racing circuits</li>
+                <li>Advanced aerodynamics</li>
+                <li>Professional racing teams</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 装备区块 -->
+    <div class="card">
+        <h2>F1 Car Highlights</h2>
+        <div class="stats">
+            <div>
+                <img src="fi engine.jpg" alt="Hybrid Engine">
+                Hybrid Engine
+            </div>
+            <div>
+                <img src="f1 tayar.jpg" alt="Slick Tires">
+                Slick Tires
+            </div>
+        </div>
+    </div>
+
+    <!-- 视频 -->
+    <div class="card">
+        <h2>Race Highlights</h2>
+        <div class="video">
+            <a href="https://www.youtube.com/watch?v=Q-jjZMMxbZs">▶ Video / GIF</a>   
+        </div>
+    </div>
+
+</div>
+
+<div class="back">
+    <a href="menu.HTML">⬅ Back to Sports World</a>
+</div>
+
+</body>
+</html>
